@@ -3607,6 +3607,34 @@ paths:
           $ref: '#/components/responses/400'
         '500':
           $ref: '#/components/responses/500'
+  '/switch/{device_number}/cancelasync':
+    put:
+      summary: Cancels an in-progress asynchronous state change operation
+      description: "`ISwitchV3 and later` See this link for the canonical definition, which may include further information and implementation requirements: [CancelAsync](https://ascom-standards.org/newdocs/switch.html#Switch.CancelAsync)"
+      parameters:
+        - $ref: '#/components/parameters/device_number'
+      tags:
+        - Switch Specific Methods
+      responses:
+        '200':
+          $ref: '#/components/responses/MethodResponse'
+        '400':
+          $ref: '#/components/responses/400'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AlpacaRequest'
+                - properties:
+                    Id:
+                      description: The device number (0 to MaxSwitch - 1)
+                      type: integer
+                      format: int32
+                  required:
+                    - Id
   '/switch/{device_number}/canwrite':
     get:
       summary: Indicates whether the specified switch device can be written to
